@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Eid Mubarak 🌙</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel+Decorative:wght@700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{--gold:#D4AF37;--gold2:#F5CC59;--gold3:#A87C1F;--deep:#060210;}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--deep);}
+
+#sky{position:fixed;inset:0;z-index:0;
+  background:radial-gradient(ellipse at 50% 0%,#1a0838 0%,#090418 50%,#060210 100%);}
+
+.sl{position:fixed;inset:0;z-index:1;overflow:hidden;}
+.st{position:absolute;border-radius:50%;background:#fff;
+  animation:tw var(--d) ease-in-out infinite alternate;animation-delay:var(--dl);}
+@keyframes tw{from{opacity:var(--lo);transform:scale(1);}to{opacity:var(--hi);transform:scale(1.9);}}
+
+/* MOON */
+#moon{position:fixed;top:clamp(10px,2.5vh,22px);right:clamp(12px,3.5vw,30px);
+  width:clamp(58px,10vw,98px);aspect-ratio:1;z-index:6;
+  animation:mf 7s ease-in-out infinite alternate;}
+@keyframes mf{from{transform:translateY(0) rotate(-3deg);}to{transform:translateY(-13px) rotate(3deg);}}
+.mc{width:100%;height:100%;border-radius:50%;
+  background:radial-gradient(circle at 33% 33%,#fffbe0,#f5d97e 40%,#c8930a 100%);
+  box-shadow:0 0 24px 8px rgba(212,175,55,.42),0 0 60px 20px rgba(212,175,55,.15),
+             inset -5px -4px 14px rgba(80,40,0,.35);
+  position:relative;overflow:hidden;}
+.mc::after{content:'';position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle at 68% 38%,transparent 40%,rgba(6,2,16,.9) 58%);}
+.cr{position:absolute;border-radius:50%;background:rgba(110,60,0,.16);}
+.cr:nth-child(1){width:19%;height:19%;top:20%;left:57%;}
+.cr:nth-child(2){width:12%;height:12%;top:53%;left:27%;}
+.cr:nth-child(3){width:8%;height:8%;top:32%;left:17%;}
+#mstar{position:absolute;bottom:8%;right:6%;font-size:clamp(12px,2.6vw,22px);
+  color:var(--gold2);text-shadow:0 0 9px var(--gold);z-index:7;
+  animation:sp 3s ease-in-out infinite alternate;}
+@keyframes sp{from{transform:scale(1) rotate(0);opacity:.8;}to{transform:scale(1.3) rotate(18deg);opacity:1;}}
+
+/* LANTERNS */
+.ln{position:fixed;z-index:4;transform-origin:top center;
+  animation:sw var(--sw) ease-in-out infinite alternate;}
+@keyframes sw{from{transform:rotate(var(--ra));}to{transform:rotate(var(--rb));}}
+.ls{position:absolute;top:-22px;left:50%;transform:translateX(-50%);
+  width:1.5px;height:22px;background:linear-gradient(to bottom,rgba(212,175,55,.2),var(--gold3));}
+.lb{width:clamp(18px,3.2vw,36px);height:clamp(26px,4.8vw,52px);
+  border-radius:50% 50% 42% 42%/32% 32% 52% 52%;position:relative;overflow:hidden;
+  box-shadow:0 0 15px 5px var(--lc),inset 0 0 9px rgba(255,255,255,.12);}
+.lc2{position:absolute;top:-4px;left:10%;width:80%;height:6px;background:var(--gold3);border-radius:3px 3px 0 0;}
+.lg2{position:absolute;inset:-9px;border-radius:50%;
+  background:radial-gradient(circle,var(--lc) 0%,transparent 70%);opacity:.46;
+  animation:lga 2.5s ease-in-out infinite alternate;}
+@keyframes lga{from{opacity:.26;}to{opacity:.7;}}
+.lt{position:absolute;bottom:-9px;left:50%;transform:translateX(-50%);display:flex;gap:2px;}
+.lt span{display:block;width:2px;height:7px;background:var(--gold2);border-radius:2px;opacity:.68;}
+
+/* MANDALA */
+#mandala{position:fixed;bottom:-12vw;left:50%;transform:translateX(-50%);
+  width:clamp(200px,55vw,480px);aspect-ratio:1;z-index:2;opacity:.07;
+  animation:msp 75s linear infinite;}
+@keyframes msp{to{transform:translateX(-50%) rotate(360deg);}}
+
+#fwc{position:fixed;inset:0;z-index:9;pointer-events:none;}
+
+/* CORNERS */
+.co{position:fixed;z-index:8;pointer-events:none;width:clamp(16px,3.5vw,38px);height:clamp(16px,3.5vw,38px);opacity:.45;}
+.tl{top:8px;left:8px;border-top:1.5px solid var(--gold);border-left:1.5px solid var(--gold);}
+.tr{top:8px;right:8px;border-top:1.5px solid var(--gold);border-right:1.5px solid var(--gold);}
+.bl{bottom:8px;left:8px;border-bottom:1.5px solid var(--gold);border-left:1.5px solid var(--gold);}
+.br{bottom:8px;right:8px;border-bottom:1.5px solid var(--gold);border-right:1.5px solid var(--gold);}
+
+/* FLOATING PARTICLES */
+.fp{position:fixed;z-index:3;pointer-events:none;font-size:var(--sz);opacity:0;
+  animation:fu var(--d) linear infinite;animation-delay:var(--dl);}
+@keyframes fu{0%{transform:translateY(100vh) rotate(0);opacity:0;}8%{opacity:.75;}92%{opacity:.4;}
+  100%{transform:translateY(-10vh) rotate(360deg);opacity:0;}}
+
+/* ═══ MAIN SCREEN ═══ */
+#main{
+  position:fixed;inset:0;z-index:10;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:clamp(4px,1.2vh,10px);
+  padding:clamp(30px,6vh,60px) 16px 16px;
+}
+
+/* TITLE */
+#title-wrap{display:flex;flex-direction:column;align-items:center;gap:clamp(1px,.4vw,4px);}
+.trow{display:flex;justify-content:center;gap:clamp(1px,.25vw,3px);}
+.tsp{width:clamp(5px,1.2vw,14px);}
+.tl2{
+  font-family:'Cinzel Decorative',cursive;font-weight:900;
+  font-size:clamp(24px,7vw,72px);
+  background:linear-gradient(160deg,#A87C1F 0%,#D4AF37 28%,#FFF0A0 50%,#D4AF37 72%,#A87C1F 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  filter:drop-shadow(0 0 12px rgba(212,175,55,.5));
+  display:inline-block;
+  opacity:0;transform:translateY(-50px) scale(.5) rotate(-12deg);
+  transition:opacity .4s ease,transform .42s cubic-bezier(.175,.885,.32,1.275);
+}
+.tl2.show{opacity:1;transform:translateY(0) scale(1) rotate(0);}
+
+#arabic{font-family:'Amiri',serif;font-size:clamp(14px,3.2vw,30px);
+  color:var(--gold2);text-shadow:0 0 15px rgba(212,175,55,.5);
+  opacity:0;transform:translateY(8px);transition:opacity .7s,transform .7s;}
+#arabic.show{opacity:1;transform:translateY(0);}
+
+.dv{width:clamp(70px,20vw,180px);height:1.5px;
+  background:linear-gradient(to right,transparent,var(--gold),var(--gold2),var(--gold),transparent);
+  opacity:0;transition:opacity .7s;position:relative;}
+.dv.show{opacity:1;}
+.dv::before,.dv::after{content:'✦';position:absolute;top:50%;transform:translateY(-50%);
+  font-size:8px;color:var(--gold2);}
+.dv::before{left:-11px;}.dv::after{right:-11px;}
+
+/* WISH BUTTON */
+#wishBtn{
+  font-family:'Lato',sans-serif;font-weight:700;
+  font-size:clamp(12px,2.2vw,15px);letter-spacing:.1em;text-transform:uppercase;
+  padding:clamp(11px,2vh,15px) clamp(28px,6vw,50px);
+  border-radius:50px;border:none;cursor:pointer;outline:none;
+  background:linear-gradient(135deg,#A87C1F,#D4AF37,#F5CC59,#D4AF37,#A87C1F);
+  background-size:200% 200%;color:#0a0618;
+  box-shadow:0 0 24px rgba(212,175,55,.45),0 4px 16px rgba(0,0,0,.4);
+  animation:shimmer 3s linear infinite;
+  -webkit-tap-highlight-color:transparent;
+  opacity:0;transform:translateY(14px);
+  transition:opacity .7s,transform .7s,box-shadow .15s;
+}
+#wishBtn.show{opacity:1;transform:translateY(0);}
+#wishBtn:active{transform:scale(.93)!important;box-shadow:0 0 12px rgba(212,175,55,.3);}
+@keyframes shimmer{0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
+
+/* ═══ WISH MODAL ═══ */
+#wmodal{
+  position:fixed;inset:0;z-index:50;
+  display:flex;align-items:center;justify-content:center;
+  padding:clamp(10px,3vw,20px);
+  background:rgba(6,2,16,0);pointer-events:none;
+  transition:background .35s;
+}
+#wmodal.open{background:rgba(6,2,16,.78);pointer-events:all;}
+
+#wcard{
+  background:linear-gradient(150deg,#0e0824,#160c30,#0e0824);
+  border:1px solid rgba(212,175,55,.28);
+  border-radius:20px;
+  width:100%;max-width:min(460px,94vw);
+  max-height:88vh;
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+  padding:clamp(16px,4vw,28px) clamp(18px,4.5vw,32px) clamp(14px,3vw,22px);
+  text-align:center;position:relative;
+  box-shadow:0 0 55px rgba(212,175,55,.14),0 20px 55px rgba(0,0,0,.6);
+  opacity:0;transform:scale(.55) translateY(40px);
+  transition:opacity .45s cubic-bezier(.175,.885,.32,1.275),transform .45s cubic-bezier(.175,.885,.32,1.275);
+  scrollbar-width:none;
+}
+#wcard::-webkit-scrollbar{display:none;}
+#wmodal.open #wcard{opacity:1;transform:scale(1) translateY(0);}
+
+/* close btn — top right, small */
+.xbtn{
+  position:absolute;top:10px;right:12px;
+  width:26px;height:26px;border-radius:50%;
+  background:rgba(212,175,55,.12);border:1px solid rgba(212,175,55,.3);
+  color:var(--gold2);font-size:13px;line-height:26px;text-align:center;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:background .2s,transform .2s;z-index:2;
+}
+.xbtn:active{background:rgba(212,175,55,.3);transform:scale(1.15);}
+
+.wc-moon{font-size:clamp(26px,5.5vw,40px);display:block;margin-bottom:5px;}
+.wc-title{
+  font-family:'Cinzel Decorative',cursive;font-weight:900;
+  font-size:clamp(17px,3.8vw,26px);
+  background:linear-gradient(135deg,#A87C1F,#D4AF37,#FFF0A0,#D4AF37,#A87C1F);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  filter:drop-shadow(0 0 7px rgba(212,175,55,.4));margin-bottom:5px;
+}
+.wc-ar{font-family:'Amiri',serif;font-size:clamp(13px,2.8vw,20px);
+  color:var(--gold2);opacity:.82;margin-bottom:10px;
+  text-shadow:0 0 9px rgba(212,175,55,.3);}
+.wc-line{width:65%;height:1px;margin:0 auto 12px;
+  background:linear-gradient(to right,transparent,var(--gold),transparent);}
+
+.wc-msg{font-family:'Lato',sans-serif;font-weight:300;
+  font-size:clamp(13px,2.6vw,16.5px);color:rgba(255,248,231,.9);
+  line-height:1.82;margin-bottom:11px;}
+.wc-msg b{color:var(--gold2);font-weight:700;}
+
+.wc-quote{font-family:'Amiri',serif;font-style:italic;
+  font-size:clamp(12.5px,2.4vw,15.5px);color:rgba(245,204,89,.78);
+  border-top:1px solid rgba(212,175,55,.18);padding-top:10px;
+  margin-bottom:11px;line-height:1.72;}
+
+.wc-close2{font-family:'Lato',sans-serif;font-weight:300;
+  font-size:clamp(11px,2vw,14px);color:rgba(255,248,231,.62);
+  line-height:1.78;margin-bottom:14px;}
+.wc-close2 b{color:var(--gold2);font-weight:600;}
+
+.wc-from{font-family:'Amiri',serif;font-style:italic;
+  font-size:clamp(11px,2vw,13.5px);color:rgba(212,175,55,.52);
+  margin-bottom:18px;}
+
+/* SALAMI BUTTON inside card */
+.sal-btn-wrap{
+  border-top:1px solid rgba(212,175,55,.15);
+  padding-top:14px;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+}
+.sal-funny{font-family:'Lato',sans-serif;font-size:clamp(10px,1.9vw,13px);
+  color:rgba(255,248,231,.45);font-style:italic;line-height:1.5;}
+
+#salBtn{
+  font-family:'Lato',sans-serif;font-weight:700;
+  font-size:clamp(11px,2.1vw,13.5px);letter-spacing:.08em;text-transform:uppercase;
+  padding:clamp(10px,1.8vh,13px) clamp(20px,4.5vw,36px);
+  border-radius:50px;border:1.5px solid rgba(212,175,55,.5);cursor:pointer;outline:none;
+  background:rgba(212,175,55,.08);color:var(--gold2);
+  -webkit-tap-highlight-color:transparent;
+  transition:background .2s,transform .15s;
+  box-shadow:0 0 14px rgba(212,175,55,.15);
+}
+#salBtn:active{transform:scale(.93);background:rgba(212,175,55,.18);}
+
+/* ═══ SALAMI RESULT (inside card, replaces button) ═══ */
+#salResult{display:none;flex-direction:column;align-items:center;gap:6px;}
+.sr-emoji{font-size:clamp(34px,7vw,52px);animation:bounce 1s ease-in-out infinite alternate;}
+@keyframes bounce{from{transform:translateY(0);}to{transform:translateY(-8px);}}
+.sr-amount{
+  font-family:'Cinzel Decorative',cursive;font-weight:900;
+  font-size:clamp(36px,9vw,64px);
+  background:linear-gradient(135deg,#FFD700,#FFF0A0,#FFD700);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  filter:drop-shadow(0 0 16px rgba(255,215,0,.55));
+  animation:glow 1.5s ease-in-out infinite alternate;
+}
+@keyframes glow{from{filter:drop-shadow(0 0 8px rgba(255,215,0,.38));}to{filter:drop-shadow(0 0 22px rgba(255,215,0,.72));}}
+.sr-msg{font-family:'Lato',sans-serif;font-weight:300;
+  font-size:clamp(12px,2.3vw,15px);color:rgba(255,248,231,.82);line-height:1.72;}
+.sr-msg b{color:var(--gold2);}
+
+/* SCROLL ARROW */
+#scroll-arrow{
+  position:absolute;bottom:12px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  opacity:0;animation:arrowFade 1.5s ease-in-out infinite alternate;
+  pointer-events:none;
+}
+@keyframes arrowFade{from{opacity:.25;transform:translateX(-50%) translateY(0);}
+  to{opacity:.75;transform:translateX(-50%) translateY(5px);}}
+.arr-line{width:1.5px;height:clamp(10px,2vh,16px);
+  background:linear-gradient(to bottom,transparent,var(--gold2));}
+.arr-v{width:0;height:0;
+  border-left:5px solid transparent;border-right:5px solid transparent;
+  border-top:6px solid var(--gold2);
+  filter:drop-shadow(0 0 4px rgba(245,204,89,.6));}
+
+/* ═══ SALAMI CARD MODAL ═══ */
+#smodal{
+  position:fixed;inset:0;z-index:60;
+  display:flex;align-items:center;justify-content:center;
+  padding:clamp(10px,3vw,20px);
+  background:rgba(6,2,16,0);pointer-events:none;
+  transition:background .35s;
+}
+#smodal.open{background:rgba(6,2,16,.85);pointer-events:all;}
+
+#scard{
+  background:linear-gradient(150deg,#0c0622,#1a0a38,#0c0622);
+  border:1px solid rgba(212,175,55,.35);
+  border-radius:24px;
+  width:100%;max-width:min(360px,90vw);
+  padding:clamp(22px,5vw,36px) clamp(20px,5vw,34px) clamp(18px,4vw,28px);
+  text-align:center;position:relative;
+  box-shadow:0 0 70px rgba(212,175,55,.18),0 0 140px rgba(212,175,55,.06),0 20px 60px rgba(0,0,0,.7);
+  opacity:0;transform:scale(.5) translateY(50px) rotate(-3deg);
+  transition:opacity .5s cubic-bezier(.175,.885,.32,1.275),transform .5s cubic-bezier(.175,.885,.32,1.275);
+}
+#smodal.open #scard{opacity:1;transform:scale(1) translateY(0) rotate(0);}
+
+/* shiny border glow */
+#scard::before{content:'';position:absolute;inset:-1px;border-radius:25px;
+  background:linear-gradient(135deg,rgba(212,175,55,.5) 0%,transparent 35%,transparent 65%,rgba(212,175,55,.4) 100%);
+  z-index:-1;}
+
+.sc-close{
+  position:absolute;top:10px;right:12px;
+  width:26px;height:26px;border-radius:50%;
+  background:rgba(212,175,55,.1);border:1px solid rgba(212,175,55,.28);
+  color:var(--gold2);font-size:12px;line-height:26px;text-align:center;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:background .2s,transform .2s;
+}
+.sc-close:active{background:rgba(212,175,55,.28);transform:scale(1.15);}
+
+.sc-bag{font-size:clamp(40px,10vw,60px);display:block;margin-bottom:6px;
+  animation:bagBounce 1s ease-in-out infinite alternate;}
+@keyframes bagBounce{from{transform:translateY(0) scale(1);}to{transform:translateY(-9px) scale(1.08);}}
+
+.sc-title{font-family:'Cinzel Decorative',cursive;font-weight:900;
+  font-size:clamp(14px,3.2vw,20px);
+  background:linear-gradient(135deg,#A87C1F,#D4AF37,#FFF0A0,#D4AF37,#A87C1F);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-bottom:4px;}
+
+.sc-funny{font-family:'Lato',sans-serif;font-weight:300;font-style:italic;
+  font-size:clamp(10.5px,2vw,13px);color:rgba(255,248,231,.45);
+  line-height:1.55;margin-bottom:16px;}
+
+/* open button */
+#openSalBtn{
+  font-family:'Lato',sans-serif;font-weight:700;
+  font-size:clamp(12px,2.3vw,14.5px);letter-spacing:.09em;text-transform:uppercase;
+  padding:clamp(11px,2vh,15px) clamp(26px,6vw,44px);
+  border-radius:50px;border:none;cursor:pointer;outline:none;
+  background:linear-gradient(135deg,#A87C1F,#D4AF37,#F5CC59,#D4AF37,#A87C1F);
+  background-size:200% 200%;color:#0a0618;
+  box-shadow:0 0 24px rgba(212,175,55,.45),0 4px 16px rgba(0,0,0,.4);
+  animation:shimmer 3s linear infinite;
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .15s,box-shadow .15s;
+}
+#openSalBtn:active{transform:scale(.92);box-shadow:0 0 12px rgba(212,175,55,.25);}
+
+/* result (hidden until reveal) */
+#salReveal{display:none;flex-direction:column;align-items:center;gap:8px;}
+.sal-confetti{font-size:clamp(32px,8vw,50px);
+  animation:spinBounce 1s ease-in-out infinite alternate;}
+@keyframes spinBounce{from{transform:scale(1) rotate(-5deg);}to{transform:scale(1.12) rotate(5deg);}}
+.sal-amount{
+  font-family:'Cinzel Decorative',cursive;font-weight:900;
+  font-size:clamp(42px,11vw,72px);
+  background:linear-gradient(135deg,#FFD700,#FFFACD,#FFD700);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  filter:drop-shadow(0 0 18px rgba(255,215,0,.6));
+  animation:amtGlow 1.5s ease-in-out infinite alternate;
+}
+@keyframes amtGlow{from{filter:drop-shadow(0 0 10px rgba(255,215,0,.4));}
+  to{filter:drop-shadow(0 0 28px rgba(255,215,0,.8));}}
+.sal-msg{font-family:'Lato',sans-serif;font-weight:300;
+  font-size:clamp(12px,2.4vw,15px);color:rgba(255,248,231,.85);
+  line-height:1.72;}
+.sal-msg b{color:var(--gold2);}
+.sal-sub{font-family:'Amiri',serif;font-style:italic;
+  font-size:clamp(11px,2vw,13.5px);color:rgba(212,175,55,.5);margin-top:2px;}
+
+#hint{position:fixed;bottom:clamp(7px,1.8vh,16px);left:50%;transform:translateX(-50%);
+  z-index:11;white-space:nowrap;font-family:'Lato',sans-serif;
+  font-size:clamp(8px,1.5vw,10.5px);color:rgba(212,175,55,.35);
+  letter-spacing:.1em;text-transform:uppercase;animation:blink 2.3s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:.1;}50%{opacity:.55;}}
+</style>
+</head>
+<body>
+
+<div id="sky"></div>
+<div class="sl" id="stars"></div>
+
+<div id="moon">
+  <div class="mc"><div class="cr"></div><div class="cr"></div><div class="cr"></div></div>
+</div>
+<div id="mstar">★</div>
+
+<div id="mandala">
+  <svg viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g stroke="#D4AF37" stroke-width="0.6">
+      <circle cx="250" cy="250" r="236"/><circle cx="250" cy="250" r="193"/>
+      <circle cx="250" cy="250" r="151"/><circle cx="250" cy="250" r="109"/>
+      <circle cx="250" cy="250" r="69"/><circle cx="250" cy="250" r="33"/>
+      <line x1="250" y1="14" x2="250" y2="486"/><line x1="14" y1="250" x2="486" y2="250"/>
+      <line x1="76" y1="76" x2="424" y2="424"/><line x1="424" y1="76" x2="76" y2="424"/>
+      <line x1="20" y1="162" x2="480" y2="338"/><line x1="162" y1="20" x2="338" y2="480"/>
+      <line x1="480" y1="162" x2="20" y2="338"/><line x1="338" y1="20" x2="162" y2="480"/>
+      <polygon points="250,34 284,108 362,108 304,160 326,238 250,194 174,238 196,160 138,108 216,108" fill="none"/>
+      <polygon points="250,466 284,392 362,392 304,340 326,262 250,306 174,262 196,340 138,392 216,392" fill="none"/>
+      <ellipse cx="250" cy="134" rx="14" ry="43" transform="rotate(0,250,250)"/>
+      <ellipse cx="250" cy="134" rx="14" ry="43" transform="rotate(45,250,250)"/>
+      <ellipse cx="250" cy="134" rx="14" ry="43" transform="rotate(90,250,250)"/>
+      <ellipse cx="250" cy="134" rx="14" ry="43" transform="rotate(135,250,250)"/>
+      <ellipse cx="250" cy="134" rx="14" ry="43" transform="rotate(180,250,250)"/>
+      <ellipse cx="250" cy="134" rx="14" ry="43" transform="rotate(225,250,250)"/>
+      <ellipse cx="250" cy="134" rx="14" ry="43" transform="rotate(270,250,250)"/>
+      <ellipse cx="250" cy="134" rx="14" ry="43" transform="rotate(315,250,250)"/>
+    </g>
+  </svg>
+</div>
+
+<div id="lanterns"></div>
+<div id="particles"></div>
+<div class="co tl"></div><div class="co tr"></div>
+<div class="co bl"></div><div class="co br"></div>
+<canvas id="fwc"></canvas>
+
+<!-- ═══ MAIN ═══ -->
+<div id="main">
+  <div id="title-wrap">
+    <div class="trow" id="row-eid"></div>
+    <div class="trow" id="row-mubarak" style="margin-top:clamp(1px,.3vw,3px);"></div>
+  </div>
+  <div id="arabic">عيد مبارك</div>
+  <div class="dv" id="dv1"></div>
+  <button id="wishBtn" ontouchstart="void(0)">🌙 Read Eid Wishes</button>
+</div>
+
+<div id="hint">✦ tap the sky for fireworks ✦</div>
+
+<!-- ═══ WISH MODAL ═══ -->
+<div id="wmodal">
+  <div id="wcard">
+    <div class="xbtn" id="wclose">✕</div>
+
+    <span class="wc-moon">🌙</span>
+    <div class="wc-title">Eid Mubarak</div>
+    <div class="wc-ar">عيد مبارك</div>
+    <div class="wc-line"></div>
+
+    <div class="wc-msg">
+      May this <b>Eid</b> bring you endless joy, warm smiles,<br>
+      and moments that stay in your heart forever. 🌸<br><br>
+      May every prayer you whisper be answered,<br>
+      every dream you carry finally bloom —<br>
+      because you deserve nothing less than the <b>very best</b>. ✨
+    </div>
+
+    <div class="wc-quote">
+      ❝ Happiness only grows when it is shared —<br>
+      that is what Eid has always reminded us. ❞
+    </div>
+
+    <div class="wc-close2">
+      May your morning begin with <b>peace</b>,<br>
+      your day be filled with <b>laughter &amp; love</b>,<br>
+      your night end with a grateful heart. 🤲<br><br>
+      <b>Eid Mubarak</b> — to you &amp; everyone you love. 💛
+    </div>
+
+    <div class="wc-from">— With love &amp; warm wishes, always 🌙</div>
+
+    <!-- SALAMI SECTION — button only, opens its own card -->
+    <div class="sal-btn-wrap">
+      <div class="sal-funny">
+        🙃 Collect your money by yourself...<br>
+        because honestly? I have no money.<br>Broke AF but sending you duas! 😂💸
+      </div>
+      <button id="salBtn" ontouchstart="void(0)">💰 Collect Eid Salami</button>
+    </div>
+
+    <!-- Scroll hint arrow -->
+    <div id="scroll-arrow">
+      <div class="arr-line"></div>
+      <div class="arr-v"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══ SALAMI CARD MODAL ═══ -->
+<div id="smodal">
+  <div id="scard">
+    <div class="sc-close" id="sclose">✕</div>
+    <span class="sc-bag">💰</span>
+    <div class="sc-title">Your Eid Salami</div>
+    <div class="sc-funny">
+      Go on, open it... it won't bite! 🎁
+    </div>
+    <button id="openSalBtn" ontouchstart="void(0)">🎊 Open Salami</button>
+    <div id="salReveal">
+      <span class="sal-confetti">🎊</span>
+      <div class="sal-amount" id="salAmt"></div>
+      <div class="sal-msg" id="salMsg"></div>
+      <div class="sal-sub">— Eid Mubarak! May your wallet always stay full 💛</div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* STARS */
+const sEl=document.getElementById('stars');
+for(let i=0;i<150;i++){
+  const s=document.createElement('div');s.className='st';
+  const sz=Math.random()*2.2+.4;
+  s.style.cssText=`width:${sz}px;height:${sz}px;top:${Math.random()*100}%;left:${Math.random()*100}%;
+    --d:${(Math.random()*3+1.2).toFixed(1)}s;--dl:${(Math.random()*5).toFixed(1)}s;
+    --lo:${(Math.random()*.2+.05).toFixed(2)};--hi:${(Math.random()*.5+.3).toFixed(2)};`;
+  sEl.appendChild(s);
+}
+
+/* LANTERNS */
+const lC=[['rgba(212,175,55,.88)','#7a5208'],['rgba(26,158,143,.88)','#0a5048'],
+          ['rgba(194,24,91,.88)','#6e0028'],['rgba(255,140,30,.88)','#8e3c00'],['rgba(120,80,210,.88)','#420880']];
+const lP=[{t:'1%',l:'2%'},{t:'0%',l:'12%'},{t:'-1%',l:'41%'},{t:'1%',l:'72%'},{t:'0%',l:'85%'}];
+const lW=document.getElementById('lanterns');
+lP.forEach((p,i)=>{
+  const c=lC[i%lC.length],d=document.createElement('div');d.className='ln';
+  const ra=(Math.random()*9-4.5).toFixed(1),rb=(Math.random()*9-4.5).toFixed(1);
+  d.style.cssText=`top:${p.t};left:${p.l};--sw:${(Math.random()*2.4+1.8).toFixed(1)}s;--ra:${ra}deg;--rb:${rb}deg;`;
+  d.innerHTML=`<div class="ls"></div>
+    <div class="lb" style="background:radial-gradient(circle at 33% 28%,${c[0]},${c[1]});--lc:${c[0]}">
+      <div class="lg2" style="background:radial-gradient(circle,${c[0]} 0%,transparent 70%)"></div>
+      <div class="lc2"></div>
+      <div class="lt">${'<span></span>'.repeat(4)}</div></div>`;
+  lW.appendChild(d);
+});
+
+/* PARTICLES */
+const em=['✨','⭐','🌟','💫','🌙','🌸','✦'];
+const pW=document.getElementById('particles');
+for(let i=0;i<14;i++){
+  const p=document.createElement('div');p.className='fp';
+  p.textContent=em[~~(Math.random()*em.length)];
+  p.style.cssText=`left:${Math.random()*100}%;--d:${(Math.random()*13+9).toFixed(1)}s;--dl:${(Math.random()*12).toFixed(1)}s;--sz:${~~(Math.random()*10+7)}px;`;
+  pW.appendChild(p);
+}
+
+/* TITLE ANIMATION */
+function mkRow(id,txt){
+  const row=document.getElementById(id);
+  for(const ch of txt){
+    if(ch===' '){const s=document.createElement('div');s.className='tsp';row.appendChild(s);}
+    else{const d=document.createElement('div');d.className='tl2';d.textContent=ch;row.appendChild(d);}
+  }
+}
+mkRow('row-eid','EID');
+mkRow('row-mubarak','MUBARAK');
+const letters=document.querySelectorAll('.tl2');
+letters.forEach((el,i)=>setTimeout(()=>el.classList.add('show'),100+i*80));
+const T=100+letters.length*80+160;
+setTimeout(()=>document.getElementById('arabic').classList.add('show'),T);
+setTimeout(()=>document.getElementById('dv1').classList.add('show'),T+250);
+setTimeout(()=>{const b=document.getElementById('wishBtn');b.classList.add('show');},T+460);
+
+/* FIREWORKS */
+const cvs=document.getElementById('fwc'),ctx=cvs.getContext('2d');
+let W,H;
+function rsz(){W=cvs.width=innerWidth;H=cvs.height=innerHeight;}
+rsz();window.addEventListener('resize',rsz);
+
+class FP{
+  constructor(x,y,h){
+    this.x=x;this.y=y;
+    const a=Math.random()*Math.PI*2,sp=Math.random()*4.5+1;
+    this.vx=Math.cos(a)*sp;this.vy=Math.sin(a)*sp;
+    this.a=1;this.dec=Math.random()*.02+.012;
+    this.r=Math.random()*2.4+.6;this.h=h+(Math.random()*32-16);this.tr=[];
+  }
+  u(){
+    this.tr.push({x:this.x,y:this.y});if(this.tr.length>5)this.tr.shift();
+    this.x+=this.vx;this.y+=this.vy;this.vy+=.06;this.vx*=.985;this.a-=this.dec;
+  }
+  d(){
+    ctx.save();
+    this.tr.forEach((t,i)=>{ctx.globalAlpha=(i/this.tr.length)*this.a*.35;
+      ctx.fillStyle=`hsl(${this.h},100%,72%)`;ctx.beginPath();ctx.arc(t.x,t.y,this.r*.4,0,Math.PI*2);ctx.fill();});
+    ctx.globalAlpha=this.a;ctx.fillStyle=`hsl(${this.h},100%,76%)`;
+    ctx.shadowColor=`hsl(${this.h},100%,66%)`;ctx.shadowBlur=7;
+    ctx.beginPath();ctx.arc(this.x,this.y,this.r,0,Math.PI*2);ctx.fill();ctx.restore();
+  }
+}
+class Rocket{
+  constructor(tx,ty){
+    this.x=(tx!=null)?tx:W*.15+Math.random()*W*.7;this.y=H+8;
+    this.tx=(tx!=null)?tx:W*.15+Math.random()*W*.7;
+    this.ty=(ty!=null)?ty:H*.05+Math.random()*H*.35;
+    const dx=this.tx-this.x,dy=this.ty-this.y,dist=Math.sqrt(dx*dx+dy*dy),sp=12+Math.random()*5;
+    this.vx=dx/dist*sp;this.vy=dy/dist*sp;
+    this.h=~~(Math.random()*360);this.exp=false;this.tr=[];
+  }
+  u(){
+    this.tr.push({x:this.x,y:this.y});if(this.tr.length>9)this.tr.shift();
+    this.x+=this.vx;this.y+=this.vy;this.vy+=.2;
+    if(this.vy>=0||this.y<=this.ty)this.explode();
+  }
+  explode(){
+    this.exp=true;
+    for(let i=0;i<~~(Math.random()*40+55);i++)fps.push(new FP(this.x,this.y,this.h));
+    for(let i=0;i<16;i++){const a=(i/16)*Math.PI*2,p=new FP(this.x,this.y,44);
+      p.vx=Math.cos(a)*4.8;p.vy=Math.sin(a)*4.8;p.dec=.019;fps.push(p);}
+  }
+  d(){
+    ctx.save();ctx.strokeStyle=`hsl(${this.h},100%,78%)`;ctx.lineWidth=1.6;
+    ctx.shadowColor=`hsl(${this.h},100%,68%)`;ctx.shadowBlur=5;ctx.beginPath();
+    this.tr.forEach((t,i)=>{ctx.globalAlpha=i/this.tr.length;i===0?ctx.moveTo(t.x,t.y):ctx.lineTo(t.x,t.y);});
+    ctx.stroke();ctx.globalAlpha=1;ctx.fillStyle=`hsl(${this.h},100%,86%)`;
+    ctx.beginPath();ctx.arc(this.x,this.y,2.2,0,Math.PI*2);ctx.fill();ctx.restore();
+  }
+}
+let fps=[],rockets=[];
+function launch(tx,ty){rockets.push(new Rocket(tx,ty));}
+
+(function loop(){
+  ctx.fillStyle='rgba(6,2,16,.14)';ctx.fillRect(0,0,W,H);
+  rockets=rockets.filter(r=>{if(!r.exp){r.u();r.d();}return !r.exp;});
+  fps=fps.filter(p=>{p.u();p.d();return p.a>0;});
+  requestAnimationFrame(loop);
+})();
+
+/* Auto fireworks: edges only, 1-2 per 2s */
+function autoFW(){
+  const cnt=Math.random()<.5?1:2;
+  for(let i=0;i<cnt;i++){
+    const side=Math.random()<.5;
+    const tx=side?(Math.random()*W*.22):(W*.78+Math.random()*W*.2);
+    const ty=H*.04+Math.random()*H*.32;
+    setTimeout(()=>launch(tx,ty),i*350);
+  }
+  setTimeout(autoFW,2000+Math.random()*800);
+}
+setTimeout(autoFW,T+500);
+// 3 welcome bursts
+setTimeout(()=>launch(),T+600);
+setTimeout(()=>launch(),T+1100);
+setTimeout(()=>launch(),T+1600);
+
+/* Tap sky */
+document.addEventListener('click',e=>{
+  if(e.target.closest('#wmodal'))return;
+  launch(e.clientX,e.clientY-40);
+});
+document.addEventListener('touchstart',e=>{
+  if(e.target.closest('#wmodal,button'))return;
+  const t=e.touches[0];launch(t.clientX,t.clientY-40);
+},{passive:true});
+
+/* WISH MODAL */
+document.getElementById('wishBtn').addEventListener('click',()=>{
+  document.getElementById('wmodal').classList.add('open');
+});
+document.getElementById('wclose').addEventListener('click',()=>{
+  document.getElementById('wmodal').classList.remove('open');
+});
+document.getElementById('wmodal').addEventListener('click',e=>{
+  if(e.target===document.getElementById('wmodal'))
+    document.getElementById('wmodal').classList.remove('open');
+});
+
+/* SALAMI — open new card */
+document.getElementById('salBtn').addEventListener('click',()=>{
+  // reset state every time
+  salOpened=false;
+  document.getElementById('openSalBtn').style.display='block';
+  document.getElementById('salReveal').style.display='none';
+  document.getElementById('scard').querySelector('.sc-bag').textContent='💰';
+  document.getElementById('smodal').classList.add('open');
+});
+document.getElementById('sclose').addEventListener('click',()=>{
+  document.getElementById('smodal').classList.remove('open');
+});
+document.getElementById('smodal').addEventListener('click',e=>{
+  if(e.target===document.getElementById('smodal'))
+    document.getElementById('smodal').classList.remove('open');
+});
+
+/* Reveal salami amount */
+const amounts=[
+  {amt:'৳ 500',  msg:'Not bad! Go grab some <b>biriyani</b> on me! 🍛'},
+  {amt:'৳ 100',  msg:'Chai money confirmed ☕ Better than nothing!'},
+  {amt:'৳ 1,500',msg:'<b>Big salami!</b> Now go treat yourself! 🎉'},
+  {amt:'৳ 1,000',msg:'Spend it wisely… or don\'t. It\'s <b>Eid</b>! 😄'},
+  {amt:'৳ 200',  msg:'Enough for some <b>shemai</b>! Eid vibes! 🌙'},
+  {amt:'৳ 2,000',msg:'<b>Jackpot!</b> Who needs a job with salami like this! 😂🎊'},
+  {amt:'৳ 50',   msg:'Bhai... at least it\'s something 😅 Eid Mubarak!'},
+];
+let salOpened=false;
+document.getElementById('openSalBtn').addEventListener('click',()=>{
+  if(salOpened)return;
+  salOpened=true;
+  const pick=amounts[~~(Math.random()*amounts.length)];
+  document.getElementById('salAmt').textContent=pick.amt;
+  document.getElementById('salMsg').innerHTML=pick.msg;
+  document.getElementById('openSalBtn').style.display='none';
+  document.getElementById('scard').querySelector('.sc-bag').textContent='🎊';
+  const rev=document.getElementById('salReveal');
+  rev.style.display='flex';
+  // burst fireworks!
+  for(let i=0;i<6;i++) setTimeout(()=>launch(),i*180);
+});
+
+setTimeout(()=>{
+  const h=document.getElementById('hint');
+  h.style.transition='opacity 1.2s';h.style.opacity='0';
+},7000);
+</script>
+</body>
+</html>
